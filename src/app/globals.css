@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #090616; /* Deep dark purple-black */
+  --color-foreground: #f3f1fa; /* Very light slate-purple text */
+  --color-primary: #8b5cf6;    /* Violet */
+  --color-primary-glow: rgba(139, 92, 246, 0.15);
+  --color-accent: #a78bfa;     /* Light violet */
+  --color-muted: #94a3b8;      /* Slate-gray muted */
+  --color-glass-bg: rgba(15, 11, 28, 0.65);
+  --color-glass-border: rgba(139, 92, 246, 0.12);
+  
+  --font-sans: 'Outfit', var(--font-geist-sans), sans-serif;
+  --font-display: 'Inter', var(--font-geist-sans), sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #090616;
+  color: #f3f1fa;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom glow utility classes */
+.glow-spot {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(99, 102, 241, 0.08) 50%, rgba(0, 0, 0, 0) 100%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-card {
+  background: rgba(15, 11, 28, 0.65);
+  border: 1px solid rgba(139, 92, 246, 0.12);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-card:hover {
+  border-color: rgba(167, 139, 250, 0.4);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090616;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 5px;
+  border: 2px solid #090616;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Custom text selection */
+::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: #ffffff;
+}
